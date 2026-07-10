@@ -1,0 +1,86 @@
+$date
+	Mon Jun 29 22:29:31 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_alu_control $end
+$var wire 4 ! ALUControl [3:0] $end
+$var reg 2 " ALUOp [1:0] $end
+$var reg 3 # funct3 [2:0] $end
+$var reg 7 $ funct7 [6:0] $end
+$scope module dut $end
+$var wire 2 % ALUOp [1:0] $end
+$var wire 3 & funct3 [2:0] $end
+$var wire 7 ' funct7 [6:0] $end
+$var reg 4 ( ALUControl [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 (
+b0 '
+b0 &
+b0 %
+b0 $
+b0 #
+b0 "
+b0 !
+$end
+#10000
+b1 !
+b1 (
+b1 "
+b1 %
+#20000
+b0 !
+b0 (
+b10 "
+b10 %
+#30000
+b1 !
+b1 (
+b100000 $
+b100000 '
+#40000
+b10 !
+b10 (
+b0 $
+b0 '
+b111 #
+b111 &
+#50000
+b11 !
+b11 (
+b110 #
+b110 &
+#60000
+b100 !
+b100 (
+b100 #
+b100 &
+#70000
+b101 !
+b101 (
+b10 #
+b10 &
+#80000
+b0 !
+b0 (
+b0 #
+b0 &
+b11 "
+b11 %
+#90000
+b10 !
+b10 (
+b111 #
+b111 &
+#100000

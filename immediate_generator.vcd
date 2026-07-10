@@ -1,0 +1,46 @@
+$date
+	Sun Jun 28 19:16:28 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_immediate_generator $end
+$var wire 32 ! imm_out [31:0] $end
+$var reg 32 " instruction [31:0] $end
+$scope module dut $end
+$var wire 32 # instruction [31:0] $end
+$var wire 7 $ opcode [6:0] $end
+$var reg 32 % imm_out [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b101 %
+b10011 $
+b10100000000000010010011 #
+b10100000000000010010011 "
+b101 !
+$end
+#10000
+b1010 !
+b1010 %
+b101000000000000100010011 "
+b101000000000000100010011 #
+#20000
+b0 !
+b0 %
+b110011 $
+b1000001000000110110011 "
+b1000001000000110110011 #
+#30000
+b10011 $
+b10011 "
+b10011 #
+#40000
