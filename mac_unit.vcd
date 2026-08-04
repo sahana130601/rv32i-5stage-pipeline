@@ -1,0 +1,88 @@
+$date
+	Wed Aug  5 00:05:53 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_mac_unit $end
+$var wire 32 ! accumulator [31:0] $end
+$var reg 32 " bias [31:0] $end
+$var reg 1 # clk $end
+$var reg 1 $ enable $end
+$var reg 8 % input_data [7:0] $end
+$var reg 1 & reset $end
+$var reg 8 ' weight [7:0] $end
+$scope module dut $end
+$var wire 32 ( bias [31:0] $end
+$var wire 1 # clk $end
+$var wire 1 $ enable $end
+$var wire 8 ) input_data [7:0] $end
+$var wire 1 & reset $end
+$var wire 8 * weight [7:0] $end
+$var reg 32 + accumulator [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx +
+b0 *
+b0 )
+b1 (
+b0 '
+1&
+b0 %
+0$
+0#
+b1 "
+bx !
+$end
+#5000
+b1 !
+b1 +
+1#
+#10000
+0#
+1$
+b100 '
+b100 *
+b10 %
+b10 )
+0&
+#15000
+b1001 !
+b1001 +
+1#
+#20000
+0#
+b11111110 '
+b11111110 *
+b11 %
+b11 )
+#25000
+b11 !
+b11 +
+1#
+#30000
+0#
+b101 '
+b101 *
+b1 %
+b1 )
+#35000
+b1000 !
+b1000 +
+1#
+#40000
+0#
+0$
+#45000
+1#
+#50000
+0#
