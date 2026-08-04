@@ -11,7 +11,7 @@ module riscv_pipeline(
     output wire        debug_stall
 );
 
-// Simple control for now
+// Simple control 
 wire stall;
 wire if_id_flush;
 wire id_ex_flush;
