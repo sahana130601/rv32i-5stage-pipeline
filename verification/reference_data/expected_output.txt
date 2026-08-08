@@ -1,0 +1,12 @@
+actual_label=7
+predicted_digit=7
+score_0=-44314
+score_1=-222838
+score_2=-28463
+score_3=59503
+score_4=-100329
+score_5=-38873
+score_6=-182941
+score_7=180968
+score_8=-35098
+score_9=23474
