@@ -36,6 +36,17 @@ wire mem_Jump;
 wire branch_taken;
 wire jump_taken;
 wire pc_redirect;
+wire accelerator_selected;
+wire memory_selected;
+
+wire [31:0] normal_mem_read_data;
+wire [31:0] accelerator_read_data;
+
+assign accelerator_selected =
+    (mem_alu_result >= 32'h4000_0000) &&
+    (mem_alu_result <  32'h4000_0100);
+
+assign memory_selected = ~accelerator_selected;
 
 assign branch_taken =
     mem_Branch &&
@@ -367,15 +378,43 @@ wire [31:0] mem_read_data;
 
 data_memory data_memory_inst(
     .clk(clk),
-    .MemRead(mem_MemRead),
-    .MemWrite(mem_MemWrite),
+
+    .MemRead(
+        mem_MemRead && memory_selected
+    ),
+
+    .MemWrite(
+        mem_MemWrite && memory_selected
+    ),
 
     .address(mem_alu_result),
     .write_data(mem_read_data2),
 
-    .read_data(mem_read_data)
+    .read_data(normal_mem_read_data)
 );
 
+mnist_accelerator mnist_accelerator_inst(
+    .clk(clk),
+    .reset(reset),
+
+    .write_enable(
+        mem_MemWrite && accelerator_selected
+    ),
+
+    .read_enable(
+        mem_MemRead && accelerator_selected
+    ),
+
+    .address(mem_alu_result),
+    .write_data(mem_read_data2),
+
+    .read_data(accelerator_read_data)
+);
+
+assign mem_read_data =
+    accelerator_selected
+        ? accelerator_read_data
+        : normal_mem_read_data;
 
 // ======================================================
 // MEM/WB PIPELINE REGISTER

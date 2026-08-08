@@ -12,7 +12,7 @@ initial begin
         memory[i] = 32'h00000013;   // NOP
     end
 
-    $readmemh("programs/program.hex", memory);
+    $readmemh("programs/mnist_accelerator.hex", memory);
 end
 
 assign instruction = memory[address[31:2]];

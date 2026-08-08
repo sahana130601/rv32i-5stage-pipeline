@@ -41,7 +41,7 @@ initial begin
     reset = 0;
 
     // Run processor for some cycles
-    #250;
+    #100000;
 
     $finish;
 end
