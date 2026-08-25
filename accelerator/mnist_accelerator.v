@@ -11,6 +11,7 @@ module mnist_accelerator #(
     input  wire [31:0] write_data,
 
     output reg  [31:0] read_data
+    
 );
 
     // -------------------------------------------------
@@ -111,6 +112,8 @@ module mnist_accelerator #(
     reg [31:0] predicted_digit;
 
     reg signed [31:0] max_score;
+    // Counts accelerator clock cycles during one inference
+    reg [31:0] cycle_count;
 
 
     wire start_command;
@@ -136,6 +139,7 @@ module mnist_accelerator #(
             max_score       <= -32'sd2147483647;
 
             current_bias    <= 32'sd0;
+            cycle_count <= 32'd0;
 
         end
 
@@ -143,6 +147,9 @@ module mnist_accelerator #(
 
             // Default: start is only a one-cycle pulse
             dot_start <= 1'b0;
+            // Count cycles whenever the accelerator is processing
+            if (state != IDLE && state != FINISHED)
+                cycle_count <= cycle_count + 1;
 
             case (state)
 
@@ -160,6 +167,7 @@ module mnist_accelerator #(
                         predicted_digit <= 32'd0;
 
                         max_score <= -32'sd2147483647;
+                        cycle_count <= 32'd0;
 
                         state <= LOAD_WEIGHTS;
 
@@ -225,6 +233,11 @@ module mnist_accelerator #(
 
                             state <= FINISHED;
 
+                            $display(
+                                "MNIST accelerator cycles = %0d",
+                                cycle_count
+                            );
+
                         end
 
                         else begin
@@ -251,6 +264,8 @@ module mnist_accelerator #(
                     // A new START command can run
                     // another inference
                     if (start_command) begin
+
+                        cycle_count <= 32'd0;
 
                         digit           <= 0;
                         done            <= 1'b0;

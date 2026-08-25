@@ -11,6 +11,10 @@ wire [31:0] debug_write_data;
 wire [4:0]  debug_wb_rd;
 wire        debug_wb_RegWrite;
 wire        debug_stall;
+reg [31:0] cycle_count;
+reg inference_started;
+
+
 
 riscv_pipeline dut(
     .clk(clk),
@@ -23,6 +27,36 @@ riscv_pipeline dut(
     .debug_wb_RegWrite(debug_wb_RegWrite),
     .debug_stall(debug_stall)
 );
+// -------------------------------------------------
+// Cycle counter
+// -------------------------------------------------
+
+always @(posedge clk) begin
+
+    if (reset) begin
+        cycle_count <= 0;
+        inference_started <= 0;
+    end
+
+    else begin
+
+        // Count once the START instruction reaches
+        // the memory-mapped accelerator address
+        if (!inference_started &&
+            debug_pc == 32'h00000020) begin
+
+            inference_started <= 1;
+            cycle_count <= 0;
+        end
+
+        else if (inference_started) begin
+            cycle_count <= cycle_count + 1;
+        end
+
+    end
+
+end
+
 
 // Clock generation
 initial begin
@@ -44,6 +78,25 @@ initial begin
     #100000;
 
     $finish;
+end
+
+always @(posedge clk) begin
+
+    if (!reset &&
+        inference_started &&
+        debug_wb_RegWrite &&
+        debug_wb_rd == 5'd3) begin
+
+        $display("");
+        $display("----------------------------------------");
+        $display("RV32I + Accelerator end-to-end cycles = %0d",
+                 cycle_count);
+        $display("Predicted digit = %0d",
+                 debug_write_data);
+        $display("----------------------------------------");
+
+    end
+
 end
 
 // Print useful debug values
