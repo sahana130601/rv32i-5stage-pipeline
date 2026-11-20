@@ -1,0 +1,36 @@
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Simulation waveform files
+*.vcd
+
+# Compiled simulation executables
+sim
+rv32i_ai_sim
+accelerator_sim
+dot_product_sim
+mac_sim
+mnist_accel_sim
+mnist_dot_sim
+mnist_full_sim
+
+# OS files
+.DS_Store
+
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.xpr
+*.wdb
+*.ltx
